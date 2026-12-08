@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhu Chettri | Bridal Makeup Artist — Siliguri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--pink:#fce4ec;--pink-dark:#f8bbd0;--gold:#d4af37;--rose:#e91e63;--rose-dark:#c2185b;--bg:#fff7f9;--text:#2b2b2b;--white:#ffffff}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  h1,h2,h3{font-family:'Playfair Display',serif}
+  a{text-decoration:none;color:inherit}
+  ul{list-style:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px}
+  /* Header */
+  header{position:fixed;top:0;width:100%;background:rgba(255,255,255,0.9);backdrop-filter:blur(8px);z-index:1000;border-bottom:1px solid rgba(0,0,0,0.05)}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+  .logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--rose);letter-spacing:1px}
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:30px}
+  .nav-links a{font-size:15px;font-weight:500;transition:color 0.3s}
+  .nav-links a:hover{color:var(--rose)}
+  .mobile-btn{display:none;background:none;border:none;font-size:24px;color:var(--rose);cursor:pointer}
+  /* Hero */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff7f9 0%,#fce4ec 100%);position:relative;overflow:hidden;text-align:center;padding-top:80px}
+  .hero::before{content:'';position:absolute;top:-10%;left:-10%;width:120%;height:120%;background:url('https://images.unsplash.com/photo-1544016516-24d18e56c73d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;opacity:0.18;z-index:0;filter:brightness(1.2) saturate(1.3)}
+  .hero-content{position:relative;z-index:2;max-width:800px;padding:0 20px}
+  .hero h1{font-size:clamp(40px,7vw,80px);color:var(--rose-dark);margin-bottom:16px;line-height:1.1}
+  .hero h1 span{color:var(--gold)}
+  .hero p{font-size:clamp(16px,3vw,22px);color:#555;margin-bottom:28px}
+  .btn{display:inline-block;padding:14px 32px;background:var(--rose);color:#fff;border-radius:40px;font-weight:600;transition:transform 0.2s,background 0.2s;text-decoration:none}
+  .btn:hover{background:var(--rose-dark);transform:translateY(-2px)}
+  .btn.secondary{background:transparent;border:2px solid var(--rose);color:var(--rose);margin-left:12px}
+  .btn.secondary:hover{background:var(--rose);color:#fff}
+  /* Section titles */
+  .section{padding:100px 0}
+  .section-title{font-size:38px;color:var(--rose-dark);text-align:center;margin-bottom:12px}
+  .section-sub{text-align:center;color:#666;margin-bottom:50px;font-size:17px}
+  .underline{width:60px;height:4px;background:var(--gold);margin:12px auto;border-radius:2px}
+  /* About */
+  .about{background:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .about-img{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.1)}
+  .about-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .about-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.35),transparent)}
+  .about-text h2{font-size:34px;color:var(--rose-dark);margin-bottom:16px}
+  .about-text p{color:#555;margin-bottom:18px;font-size:16px}
+  .about-text p:last-child{margin-bottom:0}
+  /* Services */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+  .service-card{background:#fff;padding:35px 25px;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,0.06);transition:transform 0.3s;text-align:center;border:1px solid rgba(0,0,0,0.04)}
+  .service-card:hover{transform:translateY(-8px)}
+  .service-icon{font-size:42px;margin-bottom:20px}
+  .service-card h3{font-size:22px;margin-bottom:12px;color:var(--rose-dark)}
+  .service-card p{color:#666;font-size:15px;margin-bottom:18px}
+  .service-price{display:inline-block;padding:6px 16px;background:var(--pink);color:var(--rose);border-radius:20px;font-size:14px;font-weight:600}
+  /* Gallery */
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .gallery-item{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;cursor:pointer}
+  .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+  .gallery-item:hover img{transform:scale(1.08)}
+  .gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(233,30,99,0.45),transparent);opacity:0;transition:opacity 0.3s}
+  .gallery-item:hover::after{opacity:1}
+  /* Booking */
+  .booking{background:#fff}
+  .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .booking-info h2{font-size:34px;color:var(--rose-dark);margin-bottom:16px}
+  .booking-info p{color:#555;margin-bottom:24px;font-size:16px}
+  .contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+  .contact-icon{font-size:20px;color:var(--gold);flex-shrink:0;margin-top:3px}
+  .contact-item div{color:#555}
+  .contact-item div strong{color:var(--text);display:block}
+  .contact-social{margin-top:26px}
+  .contact-social a{display:inline-block;width:44px;height:44px;background:var(--bg);border-radius:50%;color:var(--rose);text-align:center;line-height:44px;margin-right:12px;transition:transform 0.2s,background 0.2s}
+  .contact-social a:hover{background:var(--rose);color:#fff;transform:translateY(-3px)}
+  .booking-form{background:var(--pink);padding:40px;border-radius:24px;box-shadow:0 20px 60px rgba(233,30,99,0.08)}
+  .booking-form h3{font-size:24px;color:var(--rose-dark);margin-bottom:24px}
+  .form-group{margin-bottom:20px}
+  .form-group label{display:block;color:var(--text);font-weight:500;margin-bottom:6px;font-size:14px}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:15px;background:#fff}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--rose)}
+  .form-group textarea{resize:vertical;min-height:120px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-note{font-size:13px;color:#886;margin-top:12px}
+  .form-message{margin-top:14px;padding:12px;border-radius:8px;display:none;font-size:14px;font-weight:500}
+  .form-message.success{background:#e8f5e9;color:#2e7d32;border:1px solid #c8e6c9;display:block}
+  .form-message.error{background:#ffebee;color:#c62828;border:1px solid #ffcdd2;display:none}
+  /* Footer */
+  footer{background:var(--rose-dark);color:#fff;padding:60px 0 26px}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;text-align:left}
+  .footer-brand h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold);margin-bottom:12px}
+  .footer-brand p{color:#e1b4c7;font-size:14px;line-height:1.7}
+  .footer-col h4{color:#fff;font-size:16px;margin-bottom:18px}
+  .footer-col ul li{margin-bottom:10px}
+  .footer-col ul li a{color:#e1b4c7;font-size:14px;transition:color 0.2s}
+  .footer-col ul li a:hover{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,0.15);margin-top:40px;padding-top:20px;text-align:center;color:#e1b4c7;font-size:13px}
+  /* Responsive */
+  @media(max-width:900px){
+    .nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:#fff;flex-direction:column;padding:24px 0;box-shadow:0 12px 24px rgba(0,0,0,0.08)}
+    .nav-links.active{display:flex}
+    .nav-links a{padding:12px 20px;display:block}
+    .mobile-btn{display:block}
+    .about-grid,.booking-grid{grid-template-columns:1fr;gap:40px}
+    .footer-grid{grid-template-columns:1fr;gap:30px}
+    .form-row{grid-template-columns:1fr}
+    .hero{padding-top:100px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <div class="logo">Aabha Studios</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Book Appointment</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="mobile-btn" id="mobileBtn">&#9776;</div>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <h1>Bridal Magic<br><span>by Madhu Chettri</span></h1>
+    <p>Professional bridal &amp; occasion makeup artist in Siliguri, West Bengal. Making every bride feel like royalty on her special day.</p>
+    <a href="#booking" class="btn">Book Your Appointment</a>
+    <a href="#gallery" class="btn secondary">View Gallery</a>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container">
+    <div class="section-title">About <span style="color:var(--gold)">Madhu</span></div>
+    <div class="underline"></div>
+    <div class="section-sub">Turning bridal dreams into beautiful reality.</div>
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="C:\Users\Aabhas\Downloads\WhatsApp Image 2026-12-08 at 10.42.45 AM (3).jpeg" alt="Madhu Chettri bridal makeup artist">
+      </div>
+      <div class="about-text">
+        <h2>Welcome to Madhu Chettri Bridal Studio</h2>
+        <p>I'm Madhu Chettri, a passionate bridal makeup artist based in Siliguri, West Bengal. With years of experience creating timeless bridal looks, I specialize in enhancing natural beauty for your most special day.</p>
+        <p>From soft, romantic bridal makeup to bold engagement glam, every look is tailored to your style, outfit, and personality. Using premium products and personalized care, I make sure you look and feel your absolute best.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-title">Our <span style="color:var(--gold)">Services</span></div>
+    <div class="underline"></div>
+    <div class="section-sub">Everything you need for your big day and beyond.</div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">👰</div>
+        <h3>Bridal Makeup</h3>
+        <p>Complete bridal look with pre-bridal trials, long-wear foundation, and photo-ready finish that lasts all day.</p>
+        <div class="service-price">₹10,000 onwards</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💍</div>
+        <h3>Engagement Makeup</h3>
+        <p>Elegant, glowing makeup perfect for your engagement ceremony and pre-wedding shoots.</p>
+        <div class="service-price">₹8,000 onwards</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💄</div>
+        <h3>Party &amp; Occasion</h3>
+        <p>Glamorous makeup for receptions, anniversaries, and special celebrations.</p>
+        <div class="service-price">₹5,000 onwards</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👁️</div>
+        <h3>Eye &amp; Hair</h3>
+        <p>Defined Hair, dramatic lashes, and eye makeup that complements your bridal lehenga.</p>
+        <div class="service-price">₹2,000 onwards</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💅</div>
+        <h3>Bridal Nail Art</h3>
+        <p>Personalized designs ranging from subtle accents and French tips to full-set art. Priced by complexity and time..</p>
+        <div class="service-price">₹4,000 onwards</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>At-Home Service</h3>
+        <p>Bridal and occasion makeup services at your home in Siliguri and nearby areas.</p>
+        <div class="service-price">Travel extra</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery" style="background:#fff">
+  <div class="container">
+    <div class="section-title">Bridal <span style="color:var(--gold)">Gallery</span></div>
+    <div class="underline"></div>
+    <div class="section-sub">Real brides, real smiles.</div>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="C:\Users\Aabhas\Downloads\WhatsApp Image 2026-12-08 at 10.42.45 AM (2).jpeg" alt="Bridal makeup"></div>
+      <div class="gallery-item"><img src="C:\Users\Aabhas\Downloads\WhatsApp Image 2026-12-08 at 10.42.45 AM (1).jpeg" alt="Bridal makeup"></div>
+      <div class="gallery-item"><img src="C:\Users\Aabhas\Downloads\WhatsApp Image 2026-12-08 at 10.42.46 AM.jpeg" alt="Bridal makeup"></div>
+      <div class="gallery-item"><img src="C:\Users\Aabhas\Downloads\WhatsApp Image 2026-12-08 at 10.42.42 AM.jpeg" alt="Bridal makeup"></div>
+      <div class="gallery-item"><img src="C:\Users\Aabhas\Downloads\WhatsApp Image 2026-12-08 at 10.42.45 AM.jpeg" alt="Bridal makeup"></div>
+      <div class="gallery-item"><img src="C:\Users\Aabhas\Downloads\WhatsApp Image 2026-12-08 at 10.42.47 AM.jpeg" alt="Bridal Hair Designs"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section booking" id="booking">
+  <div class="container">
+    <div class="section-title">Book Your <span style="color:var(--gold)">Appointment</span></div>
+    <div class="underline"></div>
+    <div class="section-sub">Fill the form and I'll confirm your slot.</div>
+    <div class="booking-grid">
+      <div class="booking-info">
+        <h2>Get in Touch</h2>
+        <p>Planning your big day? Fill out the booking form below and I'll get back to you soon to confirm your appointment.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><strong>Call / WhatsApp</strong>8653434110</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div><strong>Email</strong>bhandarim328@gmail.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><strong>Address</strong>Hakimpara Dooth More, Atul Prasad Sarani, Siliguri, West Bengal</div>
+        </div>
+        <div class="contact-social">
+          <a href="https://wa.me/8653434110" target="_blank">📱</a>
+          <a href="https://www.instagram.com" target="_blank">📷</a>
+          <a href="mailto:bhandarim328@gmail.com">✉️</a>
+        </div>
+      </div>
+      <div class="booking-form">
+        <h3>Booking Form</h3>
+        <form id="bookingForm" action="https://formspree.io/f/maejnbzw" method="POST">
+          <input type="hidden" name="_subject" value="New Bridal Booking Inquiry - Madhu Chettri">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" name="phone" placeholder="Your phone" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Event Date</label>
+              <input type="date" name="eventDate" required>
+            </div>
+            <div class="form-group">
+              <label>Service</label>
+              <select name="service" required>
+                <option value="">Choose a service</option>
+                <option value="Bridal Makeup">Bridal Makeup</option>
+                <option value="Engagement Makeup">Engagement Makeup</option>
+                <option value="Party &amp; Occasion">Party &amp; Occasion</option>
+                <option value="Eye &amp; Brow Artistry">Eye &amp; Brow Artistry</option>
+                <option value="Bridal Groom Package">Bridal Groom Package</option>
+                <option value="At-Home Service">At-Home Service</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message / Requirements</label>
+            <textarea name="message" placeholder="Tell me about your big day..."></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%;background:var(--rose);border:none;cursor:pointer">Send Booking Request</button>
+          <div class="form-message success" id="formSuccess">Thank you! Your booking request has been sent.</div>
+          <div class="form-message error" id="formError">Something went wrong. Please call or WhatsApp 8653434110 instead.</div>
+        </form>
+        <div class="form-note">Your details will be emailed directly to Madhu Chettri at bhandarim328@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Madhu<span>Chettri</span></h3>
+        <p>Bridal Makeup Artist — Siliguri, West Bengal<br>Making every bride feel extraordinary.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:8653434110">8653434110</a></li>
+          <li><a href="mailto:bhandarim328@gmail.com">bhandarim328@gmail.com</a></li>
+          <li>Hakimpara Dooth More, Atul Prasad Sarani, Siliguri, West Bengal</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#booking">Book Appointment</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Madhu Chettri Bridal Studio. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('mobileBtn').addEventListener('click',()=>{
+    document.getElementById('navLinks').classList.toggle('active')
+  })
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('active'))
+  })
+  const form=document.getElementById('bookingForm')
+  form.addEventListener('submit',async(e)=>{
+    e.preventDefault()
+    const btn=form.querySelector('button[type="submit"]')
+    const orig=btn.textContent
+    btn.textContent='Sending...'
+    try{
+      const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}})
+      if(res.ok){
+        document.getElementById('formSuccess').style.display='block'
+        document.getElementById('formError').style.display='none'
+        form.reset()
+      }else{
+        document.getElementById('formError').style.display='block'
+        document.getElementById('formSuccess').style.display='none'
+      }
+    }catch(err){
+      document.getElementById('formError').style.display='block'
+      document.getElementById('formSuccess').style.display='none'
+    }
+    btn.textContent=orig
+  })
+</script>
+</body>
+</html>
